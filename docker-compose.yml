@@ -13,7 +13,7 @@
 services:
   app:
     # 上游官方镜像，标签对上游 v0.6.0（license: GPL-3.0-only）。
-    image: bbilly1/tubearchivist:v0.6.0@sha256:0cbc18aa953c72ec7dfdd6f8fa7c2fe89b5d04489857d7baa354fecbd6181e69
+    image: bbilly1/tubearchivist:v0.6.1@sha256:f316baf5263588f47f63343e9145c59c59c1b37489249c2c303f5ea8c430a9e6
     # 上游支持以任意 uid 运行：下载的视频和缓存归用户，数据目录也按 PUID:PGID 交给它。
     user: "${PUID}:${PGID}"
     environment:
@@ -66,7 +66,7 @@ services:
   # （见 config/notify-init.py 的文件头）。通知配置存在 ES 的 ta_config 里，应用没有对应
   # 的环境变量，只能走 API；只在配置整体为空时写入，用户在应用里改过的不动。
   notify-init:
-    image: bbilly1/tubearchivist:v0.6.0@sha256:0cbc18aa953c72ec7dfdd6f8fa7c2fe89b5d04489857d7baa354fecbd6181e69
+    image: bbilly1/tubearchivist:v0.6.1@sha256:f316baf5263588f47f63343e9145c59c59c1b37489249c2c303f5ea8c430a9e6
     command: ["python3", "/seed/notify-init.py"]
     environment:
       # Remote-User 的值是核心生成保管的密钥，只走插件网络内部。
