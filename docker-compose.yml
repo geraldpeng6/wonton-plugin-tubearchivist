@@ -113,7 +113,7 @@ services:
 
   redis:
     # 上游 docker-compose 用官方 Redis 镜像（AGPLv3、RSALv2 或 SSPLv1，见 NOTICE）。
-    image: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     # 任务队列带密码：出网插件的网络上宿主进程连得到，不设防的 Redis 能被写入任务。
     command: ["redis-server", "--requirepass", "${WONTON_SECRET_REDIS_PASSWORD}"]
     environment:
